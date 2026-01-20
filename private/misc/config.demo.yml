@@ -1,0 +1,85 @@
+# Unix socket path
+socket: ~/run/gofity.sock
+
+# host: localhost
+# port: 8138
+
+# Website URL
+url: https://www.example.com
+
+# App Name
+name: Gofity
+
+# App Name
+description: Gofity CMS
+
+# Enable gin logger
+# logger: true
+
+# Environment: This can be `staging` or `live`. Default value is `staging`
+env: live
+
+# Addons configuration
+addons:
+  socket: ~/run/gofity-addons.sock
+  # host: localhost
+  # port: 8138
+
+# Request configuration
+request:
+  # Timeouts in milliseconds
+  read_timeout: 10000
+  write_timeout: 10000
+  idle_timeout: 10000
+  timeout: 3000
+
+
+# CORS Configuration
+cors:
+  origins:
+    - "https://www.example.com"
+
+
+# Database Configuration
+database:
+  driver: mysql
+  host: 127.0.0.1
+  port: 3306
+  name: gofity
+  username: gofity
+  password: nonstop
+  # charset: ""
+  # collation: ""
+  # dsn: ""
+  # engine: InnoDB
+  create_batch_size: 3000
+  # max_open_conns: 1000
+  # max_idle_conns: 50
+  # conn_max_lifetime: 1800000
+  # conn_max_idle_time: 0
+
+  # seeders:
+  #   disable_geolocation: true
+
+
+
+# Mailer Configuration
+mail:
+  driver: smtp
+
+  smtp:
+    # For transactional messages
+    trigger:
+      from: noreply@example.com
+      host: smtpdm-ap-southeast-1.aliyun.com
+      port: 465
+      username: noreply@example.com
+      password: 
+
+    # For batch messages
+    batch:
+      from: info.noreply@example.com
+      host: smtpdm-ap-southeast-1.aliyun.com
+      port: 465
+      username: info.noreply@example.com
+      password: 
