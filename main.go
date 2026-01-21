@@ -27,7 +27,7 @@ func main() {
 	case "admin":
 		err = cli.Admin.Run(args)
 
-	case "run":
+	case "start":
 		err = cli.App.Run(args)
 	}
 

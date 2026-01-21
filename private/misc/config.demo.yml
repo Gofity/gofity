@@ -71,7 +71,7 @@ mail:
     # For transactional messages
     trigger:
       from: noreply@example.com
-      host: smtpdm-ap-southeast-1.aliyun.com
+      host: smtp.example.com
       port: 465
       username: noreply@example.com
       password: 
@@ -79,7 +79,7 @@ mail:
     # For batch messages
     batch:
       from: info.noreply@example.com
-      host: smtpdm-ap-southeast-1.aliyun.com
+      host: smtp.example.com
       port: 465
       username: info.noreply@example.com
       password: 

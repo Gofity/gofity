@@ -2,7 +2,6 @@ package core
 
 import (
 	"flag"
-	"log"
 
 	"github.com/Gofity/gokit"
 )
@@ -22,6 +21,35 @@ type xConfig struct {
 	// Storage     xConfigStorage     `yaml:"storage"`
 	// Turnstile   xConfigTurnstile   `yaml:"turnstile"`
 	// Payment     xConfigPayment     `yaml:"payment"`
+
+	loaded bool
+}
+
+func (x *xConfig) Load() gokit.Runner {
+	return func() (err error) {
+		if x.loaded {
+			return
+		}
+
+		var yaml gokit.Yaml[xConfig]
+
+		file := *flag.String("config", "", "Path to yml config file")
+		file = string(gokit.Path.Expand(gokit.String(file)))
+
+		if file != "" {
+			*x, err = yaml.ReadFile(file)
+		} else {
+			*x, err = yaml.GetConfigFile("config.yml")
+		}
+
+		if err != nil {
+			return
+		}
+
+		x.loaded = true
+
+		return x.sanitize()
+	}
 }
 
 func (x *xConfig) sanitize() (err error) {
@@ -43,29 +71,3 @@ func (x *xConfig) sanitize() (err error) {
 // ========================================
 
 var Config xConfig
-
-func init() {
-	var err error
-	var yaml gokit.Yaml[xConfig]
-
-	defer func() {
-		if err != nil {
-			log.Fatalln(err)
-		}
-	}()
-
-	file := *flag.String("config", "", "Path to yml config file")
-	file = string(gokit.Path.Expand(gokit.String(file)))
-
-	if file != "" {
-		Config, err = yaml.ReadFile(file)
-	} else {
-		Config, err = yaml.GetConfigFile("config.yml")
-	}
-
-	if err != nil {
-		return
-	}
-
-	err = Config.sanitize()
-}
